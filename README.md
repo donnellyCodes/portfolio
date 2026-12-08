@@ -1,8 +1,9 @@
 # Portfolio OS — Linux Mint Edition
 
-A personal portfolio styled as a Linux Mint (Cinnamon) desktop: draggable
-windows, a bottom panel with a Start menu, desktop icons, and a working
-mini terminal. Falls back to a simple home-screen layout on mobile.
+A personal portfolio styled as a Linux Mint (Cinnamon) desktop: boot sequence,
+post-boot lock screen, draggable windows, desktop icons, animated wallpaper,
+right-click menu, dock Control Center, and a working mini terminal. Falls back
+to a simple home-screen layout on mobile.
 
 ## Quick start
 
@@ -27,15 +28,19 @@ serves static sites (Vercel, Netlify, GitHub Pages, Cloudflare Pages, etc.).
 Almost everything lives in `src/App.jsx`. At the top of the file:
 
 - **`PROFILE`** — your name, title, bio, location, email
-- **`PROJECTS`** — an array of your projects (name, file extension shown in
-  the UI, description, tags)
-- **`SKILLS`** — a flat list of skills shown in About and Resume
+- **`PROJECTS`** — project summaries, technology tags, case-study challenge,
+  approach, illustrative workflow steps, highlights, and optional
+  live/repository links. Replace illustrative previews with verified product
+  screenshots when available.
+- **`SKILL_CATEGORIES`** — grouped skill summaries shown in About and Resume
+- **`ACHIEVEMENTS`** — session-only exploration rewards and their descriptions
 
 Also worth editing:
 
-- **Resume window** (`AppContent`, `app === "resume"`) — replace with your
-  real experience, or link out to an actual PDF
-- **Contact window** — update email/GitHub/LinkedIn links
+- **Resume window** (`AppContent`, `app === "resume"`) and
+  `public/donnelly-nyagoha-amaitsa-cv.html` — keep the on-screen and printable
+  CV versions in sync. The HTML CV can be downloaded or printed/saved as PDF.
+- **Contact links** — update `PROFILE.email`, `GITHUB_URL`, and `LINKEDIN_URL`
 - **Terminal commands** (`Terminal` component's `run` function) — add or
   change commands as you like
 - **Favicon** — `public/favicon.svg`
@@ -46,12 +51,16 @@ Also worth editing:
 - Icons are from [lucide-react](https://lucide.dev/)
 - Font is [Ubuntu](https://fonts.google.com/specimen/Ubuntu) via Google Fonts,
   loaded in `src/index.css`
-- Window dragging is implemented with plain mouse events (no external drag
+- Window dragging and resizing use browser pointer events (no external drag
   library), so there are no extra runtime dependencies beyond React and
   lucide-react
 - On screens narrower than 720px, the desktop UI is replaced by
-  `MobileHome`, a simplified tap-to-open home screen — dragging windows
-  doesn't translate well to touch
+  `MobileHome`, a simplified tap-to-open home screen
+- The fourth desktop wallpaper is Arcade: its ambient glow follows the pointer
+  and empty-desktop clicks produce a brief pixel burst. Motion is disabled for
+  reduced-motion preferences; the mobile home screen remains static.
+- Project case studies intentionally avoid fabricated metrics; add verified
+  outcomes and real screenshots when those assets are available
 
 ## Deploying
 
